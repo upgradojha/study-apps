@@ -1,0 +1,1874 @@
+/* Navigation and reading surfaces */
+:root {
+  --safe: env(safe-area-inset-bottom, 0px);
+  --top: env(safe-area-inset-top, 0px);
+}
+body {
+  --corners: 30px;
+  --edgeWeight: 0.36;
+  --shadowWeight: 0.2;
+  --tintWeight: 0%;
+  --navSpace: 0px;
+  min-height: 100svh;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+body:has(dialog[open]) {
+  overscroll-behavior: none;
+}
+button,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:not(:disabled) {
+  user-select: none;
+}
+body .glass {
+  border-radius: var(--corners);
+  min-width: 0;
+}
+body .answer {
+  overflow-wrap: anywhere;
+}
+body .round {
+  border-radius: 50%;
+}
+header,
+.sideList,
+dialog,
+.md pre,
+.md table,
+#transcript,
+#lookBody {
+  overscroll-behavior: contain;
+}
+dialog {
+  overflow: auto;
+  scrollbar-width: thin;
+  max-width: calc(100% - 24px);
+}
+dialog .err:empty {
+  display: none;
+}
+header .brand {
+  justify-content: space-between;
+  gap: 3px;
+  margin: 0 0 5px;
+}
+.brandHome,
+.brandHome:hover:not(:disabled) {
+  font-size: 24px;
+  font-weight: 825;
+  letter-spacing: -1px;
+  background: transparent;
+  box-shadow: none;
+  padding: 0 4px;
+  color: var(--fg);
+  min-height: 40px;
+}
+.brand button.brandHome svg {
+  height: 36px;
+  width: 36px;
+}
+.brand #railToggle svg {
+  background: none;
+  padding: 0;
+  color: var(--dim);
+  box-shadow: none;
+  transform: none;
+  border-radius: 0;
+  width: 18px;
+  height: 18px;
+}
+.sectionLabel {
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  color: var(--dim);
+  text-transform: uppercase;
+  margin: 10px 13px 4px;
+}
+.sideList small {
+  font-size: 11px;
+  letter-spacing: 0.11em;
+}
+.sideNav,
+.sideList,
+.account {
+  min-width: 0;
+}
+header {
+  overscroll-behavior: auto;
+}
+header .sideNav .bare,
+header .sideList .bare {
+  color: var(--fg);
+}
+#cloud button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+header .themeBtn {
+  gap: 11px;
+}
+body .sideNav button.active {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+}
+.glass .question {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.md pre,
+.md table,
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+.md table {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+}
+.md pre {
+  white-space: pre;
+}
+.md .katex-display {
+  padding-block: 5px;
+}
+.md .katex {
+  white-space: normal;
+}
+.md .katex-display .katex {
+  white-space: nowrap;
+}
+.md p:has(.katex) {
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 3px 0;
+}
+.md img {
+  max-width: 100%;
+}
+.glass > .row > *,
+.md,
+.feature > div,
+.quizRow > .row,
+.quizOpen > div,
+.noteTile,
+.quizRow,
+.library,
+.reader,
+.tools,
+.menuRow > div,
+.dashCols > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pendingMath {
+  font-family: serif;
+  font-weight: 400;
+}
+.tools .topic {
+  line-height: 1.24;
+}
+.tools nav {
+  align-self: center;
+}
+body.wallpaper .tools .topic,
+body.wallpaper .topic small {
+  text-shadow:
+    0 1px 3px #000b,
+    0 1px 8px #000b;
+}
+header .sideNav .bare:hover,
+header .sideList button.bare:hover {
+  background-color: var(--wash);
+}
+@media (min-width: 851px) {
+  body {
+    --rail: 228px;
+    --dock: 112px;
+  }
+  body:not(.studying) {
+    padding-right: var(--gap);
+  }
+  header {
+    padding: 20px 14px 14px;
+    gap: 14px;
+    border-radius: var(--corners);
+  }
+  .sideNav button {
+    min-height: 41px;
+    padding: 8px 14px;
+  }
+  .sideList {
+    padding-top: 7px;
+  }
+  body.folded {
+    --rail: 78px;
+  }
+  body.folded header {
+    padding: 16px 10px 12px;
+    align-items: center;
+  }
+  body.folded .brand,
+  body.folded .account .row {
+    flex-direction: column;
+    gap: 5px;
+  }
+  body.folded .brandHome {
+    display: none;
+  }
+  body.folded .brand #railToggle svg {
+    transform: scaleX(-1);
+  }
+  body.folded header button {
+    font-size: 0;
+    gap: 0;
+    justify-content: center;
+    width: 46px;
+    min-height: 46px;
+    padding: 0;
+    flex: none;
+  }
+  body.folded header :is(button span, .sideList, .sectionLabel) {
+    display: none;
+  }
+  body.folded .sideNav {
+    gap: 6px;
+  }
+  body.folded .account {
+    padding-top: 7px;
+  }
+  body.folded .brand {
+    margin: 0;
+  }
+  .studying main {
+    max-width: 828px;
+    padding-top: clamp(20px, 4.8vh, 65px);
+    padding-bottom: 28px;
+  }
+  .studying .tools {
+    padding: 0 3px 2px;
+  }
+  .studying .quick {
+    z-index: 4;
+  }
+  .glass .foot {
+    margin-top: 18px;
+    padding-top: 15px;
+  }
+}
+@media (min-width: 851px) and (max-width: 1120px) {
+  body {
+    --rail: 198px;
+    --dock: 91px;
+  }
+  header {
+    padding: 15px 10px;
+  }
+  .brandHome {
+    font-size: 21px;
+  }
+  .studying .quick {
+    width: 75px;
+  }
+  .quick button {
+    font-size: 11px;
+  }
+}
+@media (min-width: 851px) and (max-height: 800px) {
+  header {
+    padding-block: 12px;
+    gap: 8px;
+  }
+  .sectionLabel {
+    margin-block: 4px 1px;
+  }
+  .sideNav button {
+    min-height: 36px;
+    padding-block: 6px;
+  }
+  .account {
+    padding-top: 5px;
+  }
+  .studying main {
+    padding-top: 20px;
+  }
+  .studying .studyCard {
+    padding-block: 18px;
+  }
+}
+@media (min-width: 851px) and (max-height: 675px) {
+  header .sideList {
+    display: none;
+  }
+  .sideNav {
+    overflow: auto;
+    min-height: 120px;
+    flex: 1;
+    align-content: start;
+    scrollbar-width: thin;
+  }
+}
+/* Only the front sheet holds live controls. Inert edges use no cloned text. */
+.stack {
+  position: relative;
+  min-width: 0;
+  margin: 16px 0 0;
+  --sheet: color-mix(in srgb, var(--pane) 79%, var(--accent));
+  --lip: 14px;
+}
+.stack[data-remaining="0"] {
+  --lip: 0px;
+}
+.stack[data-remaining="1"] {
+  --lip: 8px;
+}
+.stack .studyCard {
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+.underCards {
+  position: absolute;
+  inset: auto 0 -24px;
+  height: 56px;
+  pointer-events: none;
+  clip-path: inset(32px 0 0 0);
+  transition: clip-path 0.24s;
+}
+.underCards i {
+  position: absolute;
+  inset: 0 3.4% 15px;
+  background: linear-gradient(
+    175deg,
+    color-mix(in srgb, var(--accent) 42%, var(--pane)),
+    var(--sheet)
+  );
+  border: 1px solid color-mix(in srgb, var(--fg) 26%, transparent);
+  border-radius: 0 0 var(--corners) var(--corners);
+  box-shadow: 0 3px 9px #0003;
+  transform: rotate(-0.65deg);
+}
+.underCards i:first-child {
+  inset: 0 6.5% 7px;
+  transform: rotate(0.58deg);
+  background: color-mix(in srgb, var(--pane) 84%, var(--accent));
+  opacity: 0.86;
+}
+.stack[data-remaining="1"] .underCards i:first-child,
+.stack[data-remaining="0"] .underCards {
+  display: none;
+}
+.dragging .studyCard {
+  will-change: transform;
+  background-color: color-mix(in srgb, var(--pane) 92%, transparent) !important;
+  box-shadow: 0 18px 50px #0607193d !important;
+  border-color: var(--line) !important;
+}
+.dragging .underCards {
+  inset: 0 0 -24px;
+  height: auto;
+  clip-path: none;
+}
+.dragging .underCards i {
+  border-radius: var(--corners);
+}
+.studyCard:not(:has(table, pre, .katex-display)),
+.swipeHandle {
+  touch-action: pan-y pinch-zoom;
+}
+.swipeHandle,
+.flash {
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dragging * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+.deckControls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 29px auto 0;
+  gap: 7px;
+  padding: 3px;
+  width: fit-content;
+  background: color-mix(in srgb, var(--pane) 64%, transparent);
+  border-radius: 32px;
+  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 #ffffff14;
+}
+.deckControls .round {
+  width: 40px;
+  min-height: 40px;
+  color: var(--fg);
+}
+.deckControls .round:disabled {
+  opacity: 0.34;
+  cursor: default;
+}
+.swipeHandle,
+.swipeHandle span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 690;
+}
+.swipeHandle small {
+  border-left: 1px solid var(--line);
+  font-size: 12px;
+  padding-left: 10px;
+  color: var(--fg);
+  opacity: 0.85;
+}
+.swipeHandle {
+  min-height: 40px;
+  gap: 12px;
+}
+.swipeHandle svg {
+  width: 17px;
+}
+.stack[data-remaining="0"] + .deckControls {
+  margin-top: 14px;
+}
+.stack[data-remaining="1"] + .deckControls {
+  margin-top: 21px;
+}
+body.wallpaper .deckControls {
+  background: color-mix(in srgb, var(--pane) 84%, transparent);
+}
+/* Lite keeps one static wallpaper layer. No displacement map, blur or
+   pointer-driven work is scheduled while scrolling. */
+.lite body {
+  --coverage: 68%;
+  background-attachment: scroll;
+}
+.lite body:not(.night) {
+  --coverage: 85%;
+}
+.lite body.wallpaper {
+  --coverage: 80%;
+}
+.lite body.wallpaper:not(.night) {
+  --coverage: 88%;
+}
+.lite body[data-finish="Frosted"] {
+  --coverage: 86%;
+}
+.lite body[data-finish="Tinted"] {
+  --coverage: 94%;
+}
+.lite body.night:not(.plain):not(.wallpaper) #scene {
+  background-image: url(walls/lite/twilight.webp);
+}
+.lite body[data-theme="Dawn"]:not(.wallpaper) #scene {
+  background: linear-gradient(
+    166deg,
+    #b7c7f6,
+    #e2dbfa 40%,
+    #ffe3db 68%,
+    #ffbea0
+  );
+}
+.lite body .dayScene,
+.lite #liquidViewport {
+  display: none;
+}
+.lite body :is(.glass, header, .tools nav, .quick, #mobileNav),
+.lite body.wallpaper header {
+  --cover: clamp(43%, calc(var(--coverage) + var(--tintWeight)), 99%);
+  background:
+    linear-gradient(138deg, #ffffff14, transparent 36%, #ffffff04),
+    color-mix(in srgb, var(--pane) var(--cover), transparent);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / var(--edgeWeight)),
+    0 6px 19px rgb(5 10 32 / var(--shadowWeight));
+  border: 1px solid var(--line);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.lite body:not(.night) :is(.glass, header, .tools nav, .quick, #mobileNav) {
+  box-shadow:
+    0 3px 16px rgb(18 21 30 / calc(var(--shadowWeight) * 0.55)),
+    inset 0 1px 0 rgb(255 255 255 / var(--edgeWeight));
+}
+.lite body.plain .glass {
+  background-color: color-mix(in srgb, var(--pane) 95%, var(--fg) 5%);
+}
+.lite :is(dialog, dialog::backdrop, .wallPreview div) {
+  backdrop-filter: none !important;
+}
+.lite dialog::backdrop {
+  backdrop-filter: none;
+}
+.lite body .quick,
+.lite body #mobileNav {
+  --coverage: 96%;
+}
+.lite body button,
+.lite .answer,
+.lite body .quick button svg {
+  transition: none;
+}
+.lite body .quick button:not(:disabled):active,
+.lite body button.primary:active {
+  transform: scale(0.98);
+}
+.lite .swatch {
+  background-image: url(walls/lite/twilight.webp);
+}
+.lite .swatch.sw0 {
+  background: linear-gradient(150deg, #b7c7f6, #dfdbff, #ffbea0);
+}
+.lite .swatch.sw5 {
+  background: #fff;
+}
+.lite .swatch.sw6 {
+  background: #09090b;
+}
+.lite .wallPreview {
+  background-image: url(walls/lite/twilight.webp);
+}
+.quiet *,
+.quiet *::before,
+.quiet *::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+/* One scrollable panel, with header, tabs and Apply kept in reach. */
+body dialog.tuner {
+  position: fixed;
+  inset: 16px 16px 16px auto;
+  margin: 0;
+  width: 390px;
+  height: calc(100dvh - 32px);
+  max-height: calc(100dvh - 32px);
+  max-width: calc(100% - 28px);
+  padding: 20px 18px 13px;
+  background: color-mix(in srgb, var(--pane) 98%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow:
+    0 12px 50px #03051644,
+    inset 0 1px 0 #ffffff33;
+}
+dialog.tuner[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog.tuner::backdrop {
+  background: #0404140d;
+  backdrop-filter: none;
+}
+.tuner .lookTitle {
+  flex: none;
+  gap: 10px;
+  padding-left: 3px;
+}
+.tuner h2 {
+  font-size: 22px;
+}
+.tuner .lookTitle small {
+  margin-right: auto;
+  background: var(--wash);
+  color: var(--accent);
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+.tuner .wallTabs {
+  margin: 10px 0;
+  gap: 2px;
+  flex: none;
+}
+.tuner .wallTabs button {
+  min-width: 0;
+  font-size: 13px;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px;
+}
+.tuner .wallTabs button svg {
+  width: 16px;
+}
+.tuner .lookPages {
+  margin-bottom: 14px;
+}
+#lookBody {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  min-height: 0;
+  scroll-padding: 10px;
+}
+.lookPage {
+  padding: 0 5px 12px;
+  font-size: 14px;
+}
+.lookPage > small {
+  font-size: 12px;
+  line-height: 1.45;
+  display: block;
+}
+.lookPage .tuneSub {
+  margin-top: 12px;
+}
+.lookPage .resetGlass {
+  min-height: 30px;
+  font-size: 12px;
+  padding: 4px 7px;
+}
+.lookPage .resetGlass svg {
+  width: 14px;
+}
+.dial {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0 8px;
+  margin: 7px 0 0;
+  font-size: 13px;
+}
+.dial output {
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 760;
+}
+.dial input {
+  grid-column: 1/-1;
+  appearance: auto;
+  accent-color: var(--primary);
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  margin: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.tuner details summary {
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 690;
+}
+.lookPage .fine {
+  padding: 11px 0 5px;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+}
+.switchLine {
+  font-size: 13px;
+}
+.switchLine input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--primary);
+}
+.tuner .wallSave {
+  flex: none;
+  margin: 3px 0 0;
+  padding: 12px 2px 1px;
+  background: none;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--dim);
+}
+.tuner .wallSave button {
+  padding: 10px 22px;
+  border-radius: 23px;
+}
+.tuner .themes {
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  gap: 10px;
+}
+.tuner .themePicks .choose {
+  position: relative;
+  padding: 5px 5px 8px;
+}
+.tuner .themePicks .choose span:last-child {
+  display: block;
+  padding: 4px 7px 1px;
+  font-size: 13px;
+}
+.tuner .themePicks .choose[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.tuner .themePicks .choose[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 21px;
+  height: 21px;
+  color: var(--buttonInk);
+  background: var(--accent);
+  text-align: center;
+  border-radius: 50%;
+}
+.tuner .swatch {
+  height: 75px;
+}
+.tuner .sw-1 {
+  background-color: var(--wash);
+  background-image: linear-gradient(135deg, #68768f, #637c78);
+}
+.tuner .landscape {
+  min-height: 57px;
+}
+.tuner .landscape span {
+  font-size: 11px;
+  padding: 14px 4px 6px;
+}
+.tuner .wallSource small {
+  font-size: 11px;
+}
+.tuner .wallInput summary {
+  font-size: 12px;
+}
+.tuner .wallSearch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+.tuner .wallSearch input {
+  grid-column: 1/-1;
+}
+.tuner .wallSearch button {
+  min-width: 0;
+  padding: 6px;
+}
+.tuner .uploadRow {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.tuner .wallPreview {
+  min-height: 102px;
+}
+.tuner .wallControl {
+  grid-template-columns: 104px 1fr 36px;
+}
+.tuner .autoLabel {
+  font-size: 13px;
+}
+@media (max-width: 850px) {
+  html {
+    scrollbar-gutter: auto;
+    overflow-y: auto;
+    scroll-padding-block: calc(64px + var(--top)) calc(88px + var(--safe));
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-x: none;
+  }
+  body,
+  body:not(.studying) {
+    --navSpace: calc(84px + var(--safe));
+    padding: var(--top) max(11px, env(safe-area-inset-right)) 0
+      max(11px, env(safe-area-inset-left));
+    overflow-x: clip;
+    min-height: 100svh;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+  }
+  input:not([type="range"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+    min-width: 0;
+  }
+  body main,
+  body.wide main,
+  body.studying main {
+    display: flex;
+    flex-direction: column;
+    max-width: 690px;
+    padding: 0 0 var(--navSpace);
+    margin: 0 auto;
+    min-width: 0;
+  }
+  body main > .glass {
+    margin: 7px 0;
+  }
+  body header,
+  body.wallpaper.night header,
+  body.wallpaper:not(.night) header {
+    width: 100%;
+    max-width: 690px;
+    margin: 8px auto 6px;
+    min-height: 52px;
+    gap: 5px;
+    padding: 5px 7px 5px 11px;
+    flex-direction: row;
+    display: flex;
+    border-radius: 30px;
+    justify-content: space-between;
+  }
+  body header .brand {
+    margin: 0 auto 0 0;
+  }
+  .brand .brandHome {
+    font-size: 19px;
+    padding: 0 2px;
+    min-height: 39px;
+    gap: 8px;
+  }
+  .brand button.brandHome svg {
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+    border-radius: 10px;
+  }
+  #railToggle,
+  header #cloud,
+  header .themeBtn span {
+    display: none;
+  }
+  header .themeBtn,
+  header .account .themeBtn {
+    display: flex;
+    justify-content: center;
+    width: 41px;
+    height: 40px;
+    padding: 0;
+    gap: 0;
+    color: var(--fg);
+  }
+  header .account .themeBtn svg {
+    color: var(--fg);
+  }
+  header .account .round {
+    width: 40px;
+    color: var(--fg);
+  }
+  header > .primary {
+    font-size: 13px;
+    min-height: 38px;
+    padding: 6px 12px;
+    gap: 4px;
+    flex: none;
+  }
+  header > .primary svg {
+    width: 17px;
+  }
+  .tools,
+  body.wallpaper .tools {
+    padding: 6px 3px;
+    gap: 6px;
+  }
+  body .tools .topic {
+    font-size: clamp(16px, 4.4vw, 20px);
+    letter-spacing: -0.35px;
+    gap: 5px;
+  }
+  .topic small {
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+  .tools nav button {
+    font-size: 12px;
+    min-height: 34px;
+    padding: 7px 11px;
+  }
+  .tools nav {
+    padding: 3px;
+  }
+  body main .quick,
+  body main .quick.enhanced {
+    order: 0;
+    position: sticky;
+    inset: calc(5px + var(--top)) auto auto auto;
+    transform: none;
+    align-self: center;
+    display: flex;
+    flex-direction: row;
+    gap: 1px;
+    width: min(100%, 390px);
+    padding: 3px 5px;
+    z-index: 4;
+    margin: 5px auto 1px;
+    min-height: 44px;
+    border-radius: 24px;
+    background: color-mix(in srgb, var(--pane) 95%, transparent);
+    box-shadow:
+      inset 0 1px 0 #ffffff26,
+      0 4px 15px #02092a14;
+    border: 1px solid var(--line);
+  }
+  body main:has(.reader) .quick {
+    order: -1;
+  }
+  body main .quick button,
+  body.night main .quick button:last-child {
+    display: flex;
+    flex: 1;
+    width: auto;
+    flex-direction: row;
+    min-width: 0;
+    font-size: 12px;
+    padding: 5px 4px;
+    min-height: 37px;
+    gap: 6px;
+    color: var(--fg);
+    background: none;
+    border: 0;
+    white-space: nowrap;
+  }
+  body main .quick button + button {
+    position: relative;
+  }
+  body main .quick button + button::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 22%;
+    height: 56%;
+    width: 1px;
+    background: var(--line);
+  }
+  body main .quick button svg {
+    height: 17px;
+    width: 17px;
+    color: var(--accent);
+  }
+  .studying main .stack {
+    margin: 12px 0 0;
+  }
+  .stack .studyCard {
+    padding: 14px 16px;
+    border-radius: clamp(13px, var(--corners), 27px);
+  }
+  body .studyCard .track {
+    margin: 10px 0 16px;
+    gap: 3px;
+  }
+  .track i {
+    height: 4px;
+  }
+  .studyCard > .row:first-child {
+    gap: 5px;
+  }
+  .studyCard .pill {
+    font-size: 12px;
+    padding: 5px 8px;
+    min-height: 30px;
+  }
+  .studyCard > .row:first-child .row {
+    gap: 2px;
+  }
+  body .studyCard > .row:first-child b {
+    font-size: 13px;
+  }
+  body .studyCard .question {
+    font-size: clamp(18px, 5vw, 23px);
+    line-height: 1.4;
+    margin-bottom: 16px;
+    letter-spacing: -0.4px;
+  }
+  .glass.studyCard .answer {
+    min-height: 50px;
+    margin: 9px 0;
+    padding: 9px 11px;
+    border-radius: 15px;
+    font-size: 15px;
+    gap: 10px;
+  }
+  .answer .letter {
+    width: 29px;
+    height: 29px;
+    flex: none;
+    font-size: 13px;
+  }
+  .studyCard .feedback {
+    font-size: 14px;
+    line-height: 1.48;
+    padding: 11px 13px;
+    margin: 12px 0 0;
+  }
+  .stack .studyCard .foot {
+    padding-top: 11px;
+    margin-top: 14px;
+    gap: 4px;
+  }
+  .studyCard .foot button,
+  .studyCard .foot .bare {
+    padding: 8px;
+    font-size: 12px;
+    min-height: 40px;
+    gap: 4px;
+  }
+  .studyCard .foot .askSplit .bare {
+    padding-right: 3px;
+  }
+  .studyCard .foot .askSplit .round {
+    padding: 0 3px;
+    min-width: 28px;
+  }
+  .studyCard .foot > button:last-child {
+    min-width: 67px;
+    padding-inline: 10px;
+  }
+  .studyCard .foot .askSplit .round svg {
+    width: 15px;
+  }
+  .studyCard .flash {
+    min-height: clamp(148px, 30svh, 300px);
+  }
+  .ratings {
+    flex-wrap: nowrap;
+    gap: 5px;
+  }
+  .ratings button {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 4px;
+    gap: 2px;
+    font-size: 12px;
+  }
+  .deckControls {
+    margin-top: 27px;
+    gap: 6px;
+    padding: 1px 4px;
+    box-shadow: none;
+  }
+  .deckControls .round {
+    min-height: 38px;
+    width: 39px;
+  }
+  .swipeHandle {
+    min-height: 38px;
+    gap: 10px;
+  }
+  .swipeHandle span,
+  .swipeHandle small {
+    font-size: 12px;
+  }
+  .underCards i {
+    transform: rotate(-0.95deg);
+  }
+  .underCards i:first-child {
+    transform: rotate(0.95deg);
+  }
+  body #mobileNav {
+    display: flex;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    bottom: calc(6px + var(--safe));
+    width: min(calc(100% - 22px), 520px);
+    padding: 4px;
+    border-radius: 28px;
+    box-shadow:
+      inset 0 1px 1px #ffffff24,
+      0 4px 14px #0002;
+  }
+  body #mobileNav button {
+    min-width: 0;
+    flex: 1;
+    gap: 4px;
+    font-size: 11px;
+    line-height: 1.15;
+    min-height: 53px;
+    padding: 6px 0;
+    white-space: nowrap;
+  }
+  body #mobileNav button svg {
+    width: 19px;
+    height: 19px;
+  }
+  .typing #mobileNav,
+  html:has(main :is(input, textarea):focus) #mobileNav {
+    display: none;
+  }
+  .typing body .quick {
+    position: static;
+  }
+  body dialog[open] {
+    position: fixed;
+    inset: var(--viewY, 0px) 0 auto 0;
+    margin-inline: auto;
+    margin-block: 0;
+    top: calc(var(--viewY, 0px) + var(--top) + 14px);
+    max-height: calc(var(--usable, 100dvh) - var(--safe) - var(--top) - 28px);
+    width: min(calc(100% - 22px), 530px);
+    padding: 0 16px 18px;
+    border-radius: 23px;
+    scroll-padding-top: 66px;
+    scroll-padding-bottom: 18px;
+  }
+  dialog[open]:not(.tuner) > .row:first-child {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    padding: 12px 0 10px;
+    margin: 0 0 6px;
+    background: var(--pane);
+    border-bottom: 1px solid var(--line);
+  }
+  dialog[open]:not(.tuner) h2 {
+    font-size: 21px;
+    overflow-wrap: anywhere;
+  }
+  body dialog.tuner[open] {
+    position: fixed;
+    inset: auto 0 0;
+    margin: 0 auto;
+    width: min(100%, 560px);
+    max-width: none;
+    height: min(65dvh, 575px);
+    padding: 12px 15px calc(11px + var(--safe));
+    border-radius: 26px 26px 0 0;
+  }
+  html.typing dialog.tuner[open] {
+    top: var(--viewY, 0px);
+    height: var(--usable);
+    max-height: var(--usable);
+    bottom: auto;
+    padding-bottom: 8px;
+  }
+  .tuner #lookBody {
+    padding-inline: 1px;
+  }
+  .tuner .lookPages {
+    margin: 6px 0 11px;
+  }
+  .tuner .wallTabs button {
+    font-size: 12px;
+    gap: 4px;
+    min-height: 34px;
+    padding: 5px;
+  }
+  .tuner .lookTitle h2 {
+    font-size: 20px;
+  }
+  .tuner .lookPage .swatch {
+    height: 58px;
+  }
+  .tuner .wallSave {
+    padding-top: 9px;
+  }
+  .library .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    padding: 3px;
+  }
+  .library .tabs button {
+    padding: 6px 1px;
+    font-size: 12px;
+    min-height: 38px;
+  }
+  .library .quizActions {
+    gap: 5px;
+  }
+  .library .quizActions button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .library .search input {
+    min-height: 43px;
+  }
+  .library,
+  .dash,
+  .reader {
+    padding: 16px;
+  }
+  body .glass > .row:first-child h2 {
+    font-size: 21px;
+    letter-spacing: -0.6px;
+  }
+  .reader h1 {
+    font-size: 26px;
+    overflow-wrap: anywhere;
+  }
+  body .reader .foot button {
+    flex: 1;
+    min-width: 120px;
+  }
+  .dash .feature {
+    margin-top: 12px;
+  }
+  .dash .progressRow .between {
+    gap: 6px;
+  }
+  .dash .progressRow small {
+    white-space: nowrap;
+  }
+  .dashCols .progressRow {
+    height: auto;
+  }
+}
+@media (max-width: 385px) {
+  body .tools nav button {
+    padding: 6px 8px;
+  }
+  .studyCard .foot .askSplit .bare svg,
+  .studyCard .foot > .bare:nth-child(2) svg {
+    display: none;
+  }
+  .studyCard .foot button,
+  .studyCard .foot .bare {
+    padding: 7px 5px;
+  }
+  .stack .studyCard,
+  .glass.library,
+  .glass.dash {
+    padding: 12px;
+  }
+  .glass .pill {
+    gap: 3px;
+  }
+  .studyCard > .row:first-child .round {
+    width: 34px;
+  }
+  .studyCard .foot > button:last-child {
+    padding-inline: 7px;
+  }
+  .tuner .wallTabs button svg {
+    display: none;
+  }
+  .brand .brandHome {
+    font-size: 18px;
+  }
+  .brand button.brandHome svg {
+    width: 27px;
+    height: 27px;
+  }
+  header .account .round,
+  .account .themeBtn {
+    width: 36px;
+  }
+  .studying .tools .topic small {
+    max-width: 135px;
+  }
+}
+@media (max-width: 355px) {
+  header .account .round {
+    display: none;
+  }
+  .studyCard .foot button,
+  .studyCard .foot .bare {
+    font-size: 11px;
+  }
+  .studyCard .foot > button:last-child svg {
+    display: none;
+  }
+  .library .tabs button {
+    font-size: 11px;
+  }
+  body main .quick button,
+  body.night main .quick button:last-child {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .glass.studyCard .answer {
+    padding-inline: 8px;
+  }
+  .studyCard .pill svg {
+    display: none;
+  }
+}
+@media (max-width: 850px) and (max-height: 680px) {
+  .glass.studyCard .answer {
+    min-height: 44px;
+    padding: 6px 9px;
+    margin: 7px 0;
+  }
+  body .studyCard .question {
+    font-size: 17px;
+    margin-bottom: 12px;
+  }
+  body .studyCard .track {
+    margin: 6px 0 12px;
+  }
+  body .studyCard .foot {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  .studying .tools {
+    padding-block: 3px;
+  }
+  body dialog.tuner[open] {
+    height: 71dvh;
+  }
+}
+@media (max-width: 850px) and (max-height: 510px) {
+  body.studying main .quick {
+    position: static;
+  }
+  body #mobileNav button {
+    flex-direction: row;
+    gap: 5px;
+    min-height: 40px;
+    padding: 4px;
+  }
+  body dialog.tuner[open] {
+    height: 88dvh;
+  }
+}
+/* The editor remains usable even if the chosen text and glass colors match. */
+body.wallpaper .tuner {
+  --pane: #f6f7fc;
+  --fg: #1c1d26;
+  --dim: #525768;
+  --line: #383c531f;
+  --tile: #4545530a;
+  --accent: #5045aa;
+  --primary: #6451d7;
+  --buttonInk: #fff;
+  --gradient: linear-gradient(115deg, #6654d5, #5546bb);
+  --wash: #6654d51c;
+  --solid: #edeff5;
+  --surface: #252a4309;
+  color: var(--fg);
+}
+body.wallpaper.night .tuner {
+  --pane: #151824;
+  --fg: #f6f7ff;
+  --dim: #b9c0d5;
+  --line: #c0ceff28;
+  --tile: #c5cfff0c;
+  --accent: #bdb0ff;
+  --primary: #b5a5ff;
+  --buttonInk: #1c1631;
+  --gradient: linear-gradient(115deg, #c4b9ff, #a595fe);
+  --wash: #b4a6ff22;
+  --solid: #25293a;
+  --surface: #ced2ff0f;
+}
+.keyLine {
+  gap: 6px;
+  font-size: 14px;
+  margin: 6px 0 10px;
+  min-height: 26px;
+}
+.keyLine button {
+  font-size: 12px;
+  padding: 7px;
+  min-height: 32px;
+}
+#credentials input {
+  margin: 8px 0;
+}
+#credentials[open] summary {
+  margin-bottom: 7px;
+}
+.paletteEditor {
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0 10px;
+  margin: 6px 0 10px;
+}
+.paletteEditor summary {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 45px;
+}
+.paletteEditor summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 4px 4px 6px;
+  border: solid var(--dim);
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+}
+.paletteEditor[open] summary::after {
+  transform: rotate(225deg);
+  margin: 4px 4px 0 6px;
+}
+#chips {
+  margin-left: auto;
+  gap: 0;
+}
+#chips i {
+  margin-left: -3px;
+  box-shadow: 0 0 0 1px var(--pane);
+}
+.roleGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.roleField label {
+  margin: 0 0 4px;
+  font-size: 12px;
+}
+.roleField div {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1px 5px;
+}
+.roleField input {
+  min-width: 0;
+  height: 37px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  padding: 2px;
+  margin: 0;
+  color: var(--fg);
+  font:
+    13px ui-monospace,
+    monospace;
+}
+.roleField input[type="color"] {
+  width: 31px;
+  flex: none;
+  cursor: pointer;
+  padding: 0;
+}
+.roleField input[type="color"]::-webkit-color-swatch {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.paletteEditor > .row {
+  padding: 6px 0;
+  gap: 4px;
+}
+.paletteEditor small {
+  font-size: 11px;
+  flex: 1;
+}
+#photoAI button.block {
+  min-height: 39px;
+  font-size: 13px;
+  margin: 8px auto;
+}
+@media (max-width: 850px) {
+  .roleField input[type="text"] {
+    font-size: 16px;
+    letter-spacing: -0.5px;
+  }
+}
+@media (max-width: 355px) {
+  .roleGrid {
+    grid-template-columns: 1fr;
+  }
+  .roleField {
+    display: grid;
+    grid-template-columns: 1fr 1.7fr;
+    align-items: center;
+    gap: 4px;
+  }
+  .roleField label {
+    margin: 0;
+  }
+}
+dialog.tuner[open] {
+  animation: none;
+}
+.roleField input[type="color"] {
+  min-height: 32px;
+}
+#removeCredential[hidden],
+#colorEditor[hidden],
+.lookPage[hidden],
+#gpuOptions[hidden],
+#photoControls[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .underCards {
+    transition: none;
+  }
+}
+
+/* Keep background writing from showing through sheets and pinned controls. */
+body dialog.tuner[open],
+html.lite body dialog[open] {
+  background:
+    linear-gradient(140deg, #ffffff08, transparent 33%), var(--pane, #fff) !important;
+}
+@media (max-width: 850px) {
+  html.lite body #mobileNav,
+  html.lite body main .quick {
+    background:
+      linear-gradient(150deg, #ffffff08, transparent 60%),
+      color-mix(in srgb, var(--pane) 99%, transparent) !important;
+  }
+  body #mobileNav button {
+    touch-action: manipulation;
+  }
+  body main .studyCard .answer {
+    touch-action: pan-y pinch-zoom;
+  }
+  body main .studyCard .answer:has(pre, table, .katex-display) {
+    touch-action: auto;
+  }
+  body header,
+  body main {
+    min-width: 0;
+  }
+}
+
+/* Lift the real card above a non-interactive preview. Only transforms change
+   during a swipe. Keep the page in native scroll mode outside rating pads. */
+.stack.dragging {
+  isolation: isolate;
+  z-index: 3;
+}
+.stack.dragging .studyCard:not(.shadowFace) {
+  z-index: 3;
+  transition: none !important;
+  transform-origin: 50% 68%;
+  background:
+    linear-gradient(144deg, #ffffff09, transparent 44%),
+    color-mix(in srgb, var(--pane) 97%, transparent) !important;
+  cursor: grabbing;
+}
+.stack.dragging .underCards {
+  transition: none;
+}
+.nextSheet {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: var(--corners);
+  will-change: transform;
+}
+.nextSheet .shadowFace {
+  min-height: 100%;
+  color: var(--fg);
+  background:
+    linear-gradient(145deg, #ffffff0a, transparent 32%), var(--pane) !important;
+  border: 1px solid var(--line);
+  backdrop-filter: none !important;
+}
+.swipeCue {
+  position: fixed;
+  z-index: 12;
+  transform: translateX(-50%) scale(0.9);
+  padding: 10px 17px;
+  min-height: 40px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.22px;
+  color: #fafaff;
+  background: #15172a;
+  border-radius: 26px;
+  border: 1px solid #ffffff60;
+  box-shadow:
+    0 4px 18px #0003,
+    inset 0 1px 0 #fffa;
+  transition:
+    transform 150ms cubic-bezier(0.13, 0.89, 0.3, 1.42),
+    background-color 110ms;
+  --rating: #cabbff;
+}
+.swipeCue[hidden] {
+  display: none;
+}
+.swipeCue svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.6;
+}
+.swipeCue[data-grade="0"] {
+  --rating: #ffadbc;
+}
+.swipeCue[data-grade="1"] {
+  --rating: #ffda99;
+}
+.swipeCue[data-grade="2"] {
+  --rating: #8aefc8;
+}
+.swipeCue[data-grade="3"] {
+  --rating: #aacdff;
+}
+.swipeCue.ready {
+  transform: translateX(-50%) scale(1.05);
+  background-color: var(--rating);
+  color: #16172a;
+}
+.ratings button span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.ratings button span svg {
+  display: none;
+}
+.ratings.front {
+  display: none;
+}
+.studyCard.swipeFace,
+.studyCard .flash.gradePad,
+.swipeHandle.gradePad {
+  touch-action: none;
+  touch-action: pinch-zoom;
+}
+@media (max-width: 850px) {
+  .stack .studyCard .foot .skipTouch {
+    display: none;
+  }
+  .stack .studyCard .foot:has(.skipTouch) {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+}
+.studyCard .ratings {
+  margin-top: 12px;
+  display: flex;
+  gap: 6px;
+}
+.studyCard .ratings.front small {
+  display: none;
+}
+.studyCard .ratings button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 3px;
+  font-size: 12px;
+  padding: 9px 2px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.ratings button span svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.6;
+}
+.ratings .grade3 {
+  order: -2;
+}
+.ratings .grade1 {
+  order: -1;
+}
+.studyCard .ratings .grade1 {
+  background: #ffbf4521 !important;
+  color: #764306;
+  border-color: #cd994558;
+}
+.studyCard .ratings .grade3 {
+  background: #77b4ff30 !important;
+  color: #164678;
+  border-color: #5e9cec61;
+}
+.night .studyCard .ratings .grade1 {
+  color: #ffd491;
+  background: #93601b4d !important;
+}
+.night .studyCard .ratings .grade3 {
+  color: #b0d5ff;
+  background: #365da150 !important;
+}
+@media (max-width: 850px) {
+  .deckControls .swipeHandle {
+    min-height: 44px;
+    gap: 9px;
+  }
+  .deckControls .swipeHandle span {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .stack .studyCard .flash {
+    min-height: clamp(145px, 27svh, 275px);
+  }
+}
+@media (max-width: 355px) {
+  .studyCard .ratings {
+    gap: 4px;
+  }
+  .studyCard .ratings button span {
+    gap: 2px;
+    font-size: 11px;
+  }
+  .ratings button span svg {
+    width: 12px;
+    height: 12px;
+  }
+  .deckControls .swipeHandle,
+  .deckControls {
+    gap: 4px;
+  }
+  .deckControls .swipeHandle small {
+    padding-left: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swipeCue {
+    transition: none;
+  }
+}
+@media (max-width: 850px) and (max-height: 655px) {
+  .stack .studyCard .flash {
+    min-height: clamp(100px, calc(100svh - 470px), 158px);
+  }
+  .stack .studyCard .flash .question {
+    margin: 0 0 6px;
+  }
+  .stack .studyCard:has(.flash) .track {
+    margin: 4px 0 9px;
+  }
+  .stack .studyCard:has(.flash) .foot {
+    margin-top: 8px;
+    padding-top: 7px;
+  }
+  .stack .studyCard .ratings {
+    margin-top: 8px;
+  }
+}
+.lite .stack.dragging:has(.nextSheet) .underCards {
+  inset: auto 0 -24px;
+  height: 56px;
+  clip-path: inset(32px 0 0 0);
+}
+.lite .nextSheet .shadowFace {
+  background:
+    linear-gradient(138deg, #ffffff14, transparent 36%, #ffffff04),
+    color-mix(in srgb, var(--pane) var(--cover), transparent) !important;
+}
+
+.stack .studyCard :is(.question, .answer, .feedback) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.stack .studyCard .question {
+  cursor: grab;
+}
+.stack
+  .studyCard
+  :is(.question, .answer, .feedback):not(:has(table, pre, .katex-display)) {
+  touch-action: pan-y pinch-zoom;
+}
+/* Disabled answer controls must let drags reach the quiz sheet. */
+.studyCard .answer:disabled:not(:has(table, pre, .katex-display)) {
+  pointer-events: none;
+}
+.cueDot {
+  background: currentColor;
+  opacity: 0.52;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+}
+body .studyCard .undoReview {
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 11px;
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  background: color-mix(in srgb, var(--pane) 58%, transparent);
+  font-size: 13px;
+  font-weight: 750;
+}
+body .studyCard .undoReview:hover {
+  background: color-mix(in srgb, var(--pane) 82%, var(--accent));
+}
+body .studyCard .undoReview svg {
+  height: 16px;
+  width: 16px;
+  stroke-width: 2.2;
+}
+body .undoDone {
+  font-size: 14px;
+  min-height: 40px;
+}
+.stack.dragging .studyCard:not(.shadowFace) {
+  box-shadow:
+    inset 0 1px 1px #ffffff42,
+    0 18px 56px #05072738,
+    0 6px 16px #0607191a !important;
+}
+@media (min-width: 851px) {
+  .studyCard .ratings {
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .studyCard .ratings button {
+    min-height: 46px;
+    font-size: 14px;
+  }
+  .studyCard .ratings button span {
+    gap: 7px;
+  }
+  .studyCard .ratings button span svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+@media (max-width: 355px) {
+  body .studyCard .undoReview {
+    font-size: 0;
+    gap: 0;
+    padding: 6px;
+  }
+  .deckControls .swipeHandle span {
+    gap: 4px;
+  }
+  .deckControls .swipeHandle span svg {
+    width: 14px;
+  }
+}
+
+/* Markdown wrappers shouldn't become independent touch scrollers. The
+   code, wide equation and table elements keep their own overflow rules. */
+.stack .studyCard .md {
+  overflow: visible;
+}
+.stack .studyCard .flash,
+.stack .studyCard .question,
+.stack .studyCard .answer,
+.stack .studyCard .feedback,
+.deckControls .swipeHandle {
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.stack .studyCard .flash.gradePad,
+.stack .studyCard .flash.gradePad .question,
+.stack .studyCard .flash.gradePad .md,
+.swipeHandle.gradePad {
+  touch-action: none;
+  touch-action: pinch-zoom;
+}
+.stack .studyCard .flash:not(.gradePad) .md,
+.stack .studyCard > .question .md,
+.stack .studyCard .answer .md,
+.stack .studyCard .feedback .md {
+  touch-action: pan-y pinch-zoom;
+}
+.stack.dragging .studyCard:not(.shadowFace) {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
