@@ -1,0 +1,18 @@
+#account{gap:7px}#account b{font:inherit}
+#body .speaking{border-left:3px solid var(--a);padding-left:14px;background:#b89dff09}
+dialog a{color:var(--a)}
+dialog form label:not(.choice),#body form label:not(.choice){display:grid;text-align:left;justify-content:stretch;padding:9px 0;gap:8px;cursor:default}
+dialog form label:hover{color:inherit}
+dialog form select,dialog form input:not([type=checkbox]){font:15px s;width:100%;min-width:0;padding:11px 13px;border-radius:9px;border:1px solid #47435c;background:#161521;color:white}
+dialog form p,dialog p,#authMsg{line-height:1.6;color:#bdb8ce}
+dialog .links{flex-wrap:wrap}
+#authMsg{color:#debaff}
+#docline{margin-top:22px}
+main{margin-top:clamp(8px,3vh,40px)}
+@media(max-height:850px){header{padding:19px 0}main{margin-top:6px}#docline{margin:12px 0}#stats{margin-bottom:9px}#prompt{margin:14px 0}#actions{margin:10px 0}footer{padding:9px 0 24px}}
+@media(max-width:700px){header{flex-wrap:wrap;justify-content:center}header strong{margin-right:auto}#account b{display:none}#account svg{display:block}#account{padding:5px}#docline{margin-top:14px}}
+@media(max-width:390px){header strong{font-size:19px}header strong svg{display:none}header{gap:0}header button{padding:6px}}
+
+.wordMode #words .char,.wordMode #title :is(h1,h2,h3,h4,h5,h6),.wordMode article section,.wordMode #words .math{cursor:pointer}
+#notes .resumeFromLibrary{font:13px s;color:#9cdec8;padding:5px 0;display:block;white-space:normal;text-align:left}
+#notes .resumeFromLibrary:hover{color:#d5fff0;text-decoration:underline}

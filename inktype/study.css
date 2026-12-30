@@ -1,0 +1,80 @@
+#docline{margin:clamp(26px,5vh,60px) 0 18px;font-size:13px;color:#bdb5d0}
+#docline button{padding:0;display:block;white-space:nowrap}
+#docname{max-width:50%;overflow:hidden;text-overflow:ellipsis;color:var(--a)}
+#summary{border-left:1px solid #48435c;padding-left:12px;border-radius:0}
+#saved{margin-left:auto;color:#a2cbbd;font-size:12px}
+#saved.warn{color:#ffac8a}
+#stats{margin-top:0}
+#title{min-width:0;overflow-wrap:anywhere}
+#title :is(h1,h2,h3,h4,h5,h6){line-height:1.35;margin:0;letter-spacing:-.02em;color:#eeeafa}
+#title h1{font-size:1.65em}#title h2{font-size:1.4em}#title h3{font-size:1.24em}
+#title :is(h4,h5,h6){font-size:1.08em}
+#prompt{align-items:baseline;margin:22px 0 13px}
+#words{font-size:clamp(18px,1.72vw,25px);line-height:1.65;max-height:10em;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#48405e transparent;color:#a39eb9}
+#words p{margin:0 0 .28em}#words :is(ol,ul){margin:0;padding-left:1.7em}
+#words li::marker{color:#7e689f;font-size:.86em}
+#words li{padding-left:.12em;margin-bottom:.23em}
+#words .katex{font-size:1.1em}
+#words .math{display:inline-block;max-width:100%;vertical-align:middle;color:#c8b3ee;border-radius:5px;overflow-x:auto;overflow-y:hidden;padding:0 .12em}
+#words .math.display{display:block;text-align:center;padding:6px}
+#words .math.current{background:#392f51;box-shadow:inset 0 -2px var(--a);color:#eadbff}
+#words .math.solved{color:#fff}#words .math.missed{color:#ff7394}
+#words strong{color:#c3bcd8;font-weight:bold}
+#words pre{white-space:pre-wrap}
+#words blockquote{margin:0;padding-left:1em;border-left:3px solid #63557f}
+#words table{font-size:.85em;border-collapse:collapse}
+#words .char,#formula .char{white-space:pre-wrap}
+#formula{background:#262236;padding:10px 15px;border-radius:9px;color:#c3bcd8;font:18px/1.6 m;overflow-wrap:anywhere}
+#formula:before{content:'Type';font:13px s;margin-right:16px;color:var(--a)}
+#actions{margin:16px 0}
+#body .entry{padding:14px 0;border-top:1px solid #3b374d;gap:10px}
+.entry .info{flex:1;min-width:0;overflow-wrap:anywhere}
+.entry small{display:block;color:#aca5c2;margin:5px 0 0}
+#body .entry label{padding:0;flex:1;min-width:0}
+.entry .complete{color:#94dbbf}.entry .partial{color:var(--a)}
+.entry .remove{color:#e69daa}
+.entry button{font-size:13px}
+#name{width:100%;background:#151421;color:white;font:15px s;padding:11px;border:1px solid #454059;border-radius:9px;margin-top:16px}
+#body .tools{position:sticky;top:-25px;background:#222032;padding:10px 0;z-index:1}
+#body article strong{font-weight:bold}
+#body article :is(h1,h2,h3,h4,h5,h6){margin-bottom:.4em}
+#body article p{margin-top:0}
+#body article .katex{color:#decaff}
+#body .preview{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media(max-width:700px){header{flex-wrap:wrap}header strong{margin-right:auto}header button{gap:4px}#docline{font-size:12px;flex-wrap:wrap;gap:8px}#saved{font-size:11px}#docname{max-width:46%}#words{max-height:11.6em}#title{font-size:14px}dialog{padding:16px}#body .tools{top:-16px;gap:2px}#body .entry{gap:4px}#body .entry button{font-size:12px}}
+@media(max-width:445px){header{width:95%}header button svg{display:none}header strong{font-size:21px}header strong svg{width:26px}#saved{flex-basis:100%}}
+@media(max-height:790px){main{margin-top:12px}header{padding:15px 0}#docline{margin:20px 0 10px}footer{padding:14px 0}#prompt{margin:12px 0}#actions{margin:10px 0}}
+#finished{color:#9cdbc2;margin-top:12px}
+.trail{color:var(--a);font-size:13px;margin-bottom:5px}
+#words .gap .caret:after{content:'␣';position:absolute;transform:translateX(-100%);color:var(--a)}
+#words .katex-display{margin:.2em 0}
+#words .math{scrollbar-width:thin}
+#words .char.caret{background-color:#ba9aff11}
+#words .char.bad{background:#ff557724}
+#words .math:not(.display){vertical-align:-.2em}
+#body .info .katex{font-size:1.05em}
+#body .info .katex-display{display:inline-block;margin:0}
+.katex{overflow-wrap:normal;word-break:normal}
+#words .math:not(.display){vertical-align:middle;line-height:1.3}
+#words .math:not(.display) .katex{display:block}
+#words .gap{font-size:inherit}
+#words .math.current{padding-inline:.16em}
+#words .math.display .katex-display{overflow:visible}
+@media(min-height:840px) and (min-width:760px){#words{max-height:12em}main{margin-top:4.6vh}}
+#words .char.bad.caret{color:#ff7394}
+#finished button{display:inline;color:var(--a)}
+#words .math:not(.display){padding-block:.13em}
+#title .skipPunct,#words .skipPunct,#formula .skipPunct{color:#716b88;font-weight:400;white-space:pre-wrap}
+#words .punctGap{white-space:pre-wrap}
+.hidePunctuation :is(#title,#words,#formula) :is(.skipPunct,.punctGap){display:none}
+#punDisplay{margin:0 0 4px 34px;border:0;padding:0;min-width:0}
+#punDisplay legend,#punDisplay small{color:#bfb8d2;font-size:13px;line-height:1.6;padding:0}
+.punChoices{display:flex;gap:9px;margin:7px 0}
+#body .punChoices label{flex:1;flex-wrap:wrap;gap:7px;padding:10px;background:#191827;border:1px solid #454059;min-width:0}
+#body .punChoices label:has(:checked){background:#312949;border-color:var(--a);color:#dfcaff}
+.punChoices input{margin:0}
+.punChoices samp{margin-left:auto;font:14px m;color:#efe9fd}
+.punChoices i{color:#878099;font-style:normal}
+@media(max-width:520px){#punDisplay{margin-left:10px}.punChoices samp{width:100%;text-align:center}}
+#caseHelp,#lowerHelp{display:block;margin:-4px 0 6px 39px;color:#bfb8d2;font-size:13px;line-height:1.6}
+#caseHelp samp{font:13px m;color:#e3d2ff}

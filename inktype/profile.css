@@ -1,0 +1,39 @@
+
+::highlight(spoken){color:#211533;background-color:#ddc4ff;text-shadow:none}
+#words .spokenMath,.spokenMath,.spokenFallback{background:#ddc4ff!important;color:#211533!important;outline:2px solid #ddc4ff;border-radius:3px}
+#words .spokenMath .katex,#body article .spokenMath .katex{color:#211533}
+#account .accountPhoto{width:30px;height:30px;border-radius:50%;object-fit:cover;outline:2px solid #b493e4}
+#profileSummary{margin-top:15px}
+.profileTop{gap:18px}
+#portrait{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#423259;color:#e4d0ff;font:30px s;overflow:hidden}
+#portrait img{width:100%;height:100%;object-fit:cover}
+#profileSummary small{display:block;color:#bcb5d0;line-height:1.65}
+#profileSummary #syncBadge.complete{color:#91d8ba}
+#profileSummary .waiting{color:#ffc29b}
+#profileSummary .photoTools{gap:15px}
+#profileSummary .photoTools button{font-size:13px;padding:5px 0;color:var(--a)}
+#profileSummary .photoTools button[hidden]{display:none}
+.profileDetails{min-width:0}
+#mail{font-size:16px}
+#authMsg:not(:empty){margin-top:10px}
+#summaryGrid{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 10px;margin:18px 0 12px;background:#191826;border-radius:12px;text-align:center;gap:8px}
+#summaryGrid b{font:21px m;color:var(--a)}
+#summaryGrid small{font-size:12px}
+#profileSummary h3{font:17px s;margin:12px 0}
+#progressList,#clips{max-height:180px;overflow:auto;scrollbar-width:thin}
+#progressList>.row,.audioItem{padding:9px 0;border-bottom:1px solid #3d394f}
+#progressList .noteEntry{min-width:0;flex:1}
+#progressList .noteEntry b{min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#progressList .noteEntry small,.audioItem button{white-space:nowrap}
+#progressList .track{margin-top:7px}
+#progressList .track>div{background:var(--a);height:100%}
+#profileSummary #audioArea{padding:6px 0 14px}
+#recordPlayer audio{margin:8px 0;width:100%;height:38px}
+#profileSummary .keyRow{background:#2c293f;padding:10px 12px;border-radius:10px}
+#profileSummary .keyRow button,#openNotes,.danger{color:var(--a)}
+#profileSummary .syncInfo{font-size:13px}
+#voiceDialog .choice{justify-content:flex-start;padding:8px 0}
+#keyNotice{color:#ffc19d}#keyOptions{margin-bottom:10px}
+@media(max-width:520px){#summaryGrid{grid-template-columns:1fr 1fr}#portrait{width:56px;height:56px}#mail{font-size:13px}.profileTop{gap:11px}#profileSummary .keyRow button{white-space:nowrap}}
+
+#readTools .readClose{margin-left:auto}#readTools{box-shadow:0 5px 12px #22203266}

@@ -1,0 +1,35 @@
+#player .busy svg{animation:roll 1.8s linear infinite}
+@keyframes roll{to{transform:rotate(360deg)}}
+#prepDialog{width:min(510px,94%)}
+.prepNote{color:#bfb9d1;font-size:14px;line-height:1.6}
+.prepSummary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0 12px}
+.prepSummary>div{padding:12px;background:#191827;border-radius:10px}
+.prepSummary b{display:block;font:21px m;color:var(--a);margin-bottom:6px}
+.prepSummary small{color:#c3bad9}
+#prepDialog progress{width:100%;height:7px;accent-color:var(--a);display:block}
+.prepStatus,.prepError{line-height:1.6;font-size:14px}
+.prepError{color:#ffbaaa}
+.prepActions{margin-top:20px;justify-content:flex-end}
+.prepActions:empty{display:none}
+body.focus{min-height:100dvh}
+.focus :is(header,footer,canvas,#docline,#typing,nav hr){display:none}
+.focus main{width:min(1100px,92%);margin:auto;display:flex;flex-direction:column;max-height:100dvh;height:100dvh;padding:clamp(14px,4vh,45px) 0 12px}
+.focus #stats{margin:0 0 12px}
+.focus #prompt{margin:clamp(12px,3vh,32px) 0 15px;max-height:22vh;overflow:auto;flex:none}
+.focus #words{max-height:none;min-height:4em;flex:1;line-height:1.78;font-size:clamp(18px,1.9vw,28px)}
+.focus #formula{max-height:13vh;overflow:auto}
+.focus dialog:has(#readTools){width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:0 max(5%,calc((100vw - 980px)/2)) 10vh;border:none;border-radius:0;background:#161521}
+.focus dialog:has(#readTools)>.row{display:none}
+.focus article{font-size:clamp(18px,1.6vw,24px);line-height:1.85}
+@media(max-width:700px){.focus #words{line-height:1.6}.focus main{padding-top:16px}}
+@media(max-height:500px){.focus main{height:auto;max-height:none}.focus #words{max-height:48dvh}.focus #prompt{margin:9px 0}}
+@media(prefers-reduced-motion:reduce){#player .busy svg{animation:none}}
+#jobsDialog{width:min(560px,95vw)}
+.jobRow{padding:17px 0;border-top:1px solid #443b59}
+.jobRow strong{min-width:0;overflow-wrap:anywhere}
+.jobRow span{white-space:nowrap;font:13px m;color:#b5e6d5}
+.jobRow small{display:block;color:#bab4cd;margin:5px 0}
+.jobRow progress{accent-color:#be9aff;width:100%;height:8px;margin:8px 0}
+.jobRow button{font-size:13px}
+#player .jobsButton.busy{color:#b5e6d5}
+#player .jobsButton.attention{color:#ffc298}
